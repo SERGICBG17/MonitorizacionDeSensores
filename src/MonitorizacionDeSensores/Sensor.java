@@ -1,8 +1,8 @@
 package MonitorizacionDeSensores;
 
 import java.net.DatagramPacket;
+import java.net.DatagramSocket;
 import java.net.InetAddress;
-import java.net.MulticastSocket;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -47,12 +47,12 @@ public class Sensor {
 
     public void iniciar() {
         // TODO:
-        MulticastSocket socket = null;
+        DatagramSocket socket = null;
         try{
             // 1. Crear DatagramSocket
-            socket = new MulticastSocket(puerto);
+            socket = new DatagramSocket(puerto);
             // 2. Obtener InetAddress del servidor
-            InetAddress inetAddress = InetAddress.getByName(servidor);
+            InetAddress group = InetAddress.getByName(servidor);
             // 3. Bucle infinito:
             while(true){
                 // a. Generar valor
@@ -65,7 +65,7 @@ public class Sensor {
                 DatagramPacket packet = new DatagramPacket(
                         buffer,
                         buffer.length,
-                        InetAddress.getByName(servidor),
+                        group,
                         socket.getLocalPort()
                 );
                 // e. Enviar con socket.send()
