@@ -8,8 +8,7 @@ import java.net.MulticastSocket;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-import static MonitorizacionDeSensores.ServidorCentral.MULTICAST_ADDRESS;
-import static MonitorizacionDeSensores.ServidorCentral.UDP_PORT;
+import static MonitorizacionDeSensores.ServidorCentral.*;
 
 public class UDPReceiverThread extends Thread {
     @Override
@@ -21,7 +20,7 @@ public class UDPReceiverThread extends Thread {
             // 1. Crear DatagramSocket en puerto UDP_PORT
             datagramSocket = new DatagramSocket(UDP_PORT);
             // 2. Crear MulticastSocket para enviar alertas
-            multicastSocket = new MulticastSocket(UDP_PORT);
+            multicastSocket = new MulticastSocket(MULTICAST_PORT);
             // 3. Obtener InetAddress del grupo multicast
             InetAddress group = InetAddress.getByName(MULTICAST_ADDRESS);
             // 4. Bucle infinito:

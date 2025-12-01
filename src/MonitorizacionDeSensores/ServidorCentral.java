@@ -13,7 +13,19 @@ public class ServidorCentral {
     public static void main(String[] args) {
     // TODO:
     // 1. Crear y lanzar UDPReceiverThread
+        UDPReceiverThread udpReceiverThread = new UDPReceiverThread();
+        udpReceiverThread.start();
     // 2. Crear y lanzar TCPServerThread
+        TCPServerThread tcpServerThread = new TCPServerThread();
+        tcpServerThread.start();
+
+        try {
+            udpReceiverThread.join();
+            tcpServerThread.join();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+
     }
 
 }
