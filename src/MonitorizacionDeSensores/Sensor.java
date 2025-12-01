@@ -1,51 +1,107 @@
 package MonitorizacionDeSensores;
 
-import java.util.Random;
+import java.net.DatagramPacket;
+import java.net.InetAddress;
+import java.net.MulticastSocket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Sensor {
     private String tipo;
     private String id;
     private String servidor;
     private int puerto;
-    private Random random;
 
     public Sensor(String tipo, String id, String servidor, int puerto) {
         // TODO: Inicializar variables
+        this.tipo = tipo;
+        this.id = id;
+        this.servidor = servidor;
+        this.puerto = puerto;
     }
 
     private double generarValor() {
         // TODO: Generar valor aleatorio según el tipo de sensor
-        // TEMPERATURA: 15.0 - 35.0
-        // PRESION: 980.0 - 1050.0
-        // HUMEDAD: 30.0 - 90.0
-        return 0.0;
+        double valor = 0.0;
+
+        if(tipo.equalsIgnoreCase("TEMPERATURA")) {
+            // TEMPERATURA: 15.0 - 35.0
+            valor = (Math.random() * 20) + 15;
+        }else if(tipo.equalsIgnoreCase("PRESION")) {
+            // PRESION: 980.0 - 1050.0
+            valor = (Math.random() * 70) + 980;
+        }else if(tipo.equalsIgnoreCase("HUMEDAD")) {
+            // HUMEDAD: 30.0 - 90.0
+            valor = (Math.random() * 60) + 30;
+        }
+
+        return valor;
     }
 
     private String construirMensaje(double valor) {
         // TODO: Construir mensaje con formato TIPO|ID|VALOR|TIMESTAMP
-        return "";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+        String timestamp = LocalDateTime.now().format(formatter);
+        return tipo + "|" + id + "|" + valor + "|" + timestamp ;
     }
 
     public void iniciar() {
         // TODO:
-        // 1. Crear DatagramSocket
-        // 2. Obtener InetAddress del servidor
-        // 3. Bucle infinito:
-        // a. Generar valor
-        // b. Construir mensaje
-        // c. Convertir a bytes
-        // d. Crear DatagramPacket con destino (servidor, puerto)
-        // e. Enviar con socket.send()
-        // f. Mostrar mensaje enviado
-        // 4. Cerrar socket en finally
+        MulticastSocket socket = null;
+        try{
+            // 1. Crear DatagramSocket
+            socket = new MulticastSocket(puerto);
+            // 2. Obtener InetAddress del servidor
+            InetAddress inetAddress = InetAddress.getByName(servidor);
+            // 3. Bucle infinito:
+            while(true){
+                // a. Generar valor
+                double valor = generarValor();
+                // b. Construir mensaje
+                String mensaje = construirMensaje(valor);
+                // c. Convertir a bytes
+                byte[] buffer = mensaje.getBytes();
+                // d. Crear DatagramPacket con destino (servidor, puerto)
+                DatagramPacket packet = new DatagramPacket(
+                        buffer,
+                        buffer.length,
+                        InetAddress.getByName(servidor),
+                        socket.getLocalPort()
+                );
+                // e. Enviar con socket.send()
+                socket.send(packet);
+                // f. Mostrar mensaje enviado
+                System.out.println(mensaje);
+            }
+        }catch(Exception e){
+
+        }finally {
+            // 4. Cerrar socket en finally
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+                System.out.println("Socket cerrado.");
+            }
+        }
+
     }
 
     public static void main(String[] args) {
         // TODO:
         // 1. Validar que args.length == 4
-        // 2. Extraer parámetros: tipo, id, servidor, puerto
-        // 3. Crear instancia de Sensor
-        // 4. Llamar a iniciar()
+        if(args.length == 4){
+            // 2. Extraer parámetros: tipo, id, servidor, puerto
+            String tipo = args[0];
+            String id = args[1];
+            String servidor = args[2];
+            int puerto = Integer.parseInt(args[3]);
+            // 3. Crear instancia de Sensor
+            Sensor sensor = new Sensor(tipo, id, servidor, puerto);
+            // 4. Llamar a iniciar()
+            sensor.iniciar();
+        }else{
+            System.out.println("Numero de argumentos no valido.");
+        }
+
     }
 
 }
