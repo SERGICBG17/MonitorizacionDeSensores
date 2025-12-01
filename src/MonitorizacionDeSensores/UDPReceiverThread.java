@@ -50,7 +50,7 @@ public class UDPReceiverThread extends Thread {
                 }
             }
         }catch(Exception e){
-
+            System.out.println(e.getMessage());
         }
 
     }
@@ -96,7 +96,7 @@ public class UDPReceiverThread extends Thread {
         try {
             mSocket.send(packet);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
         }
 
     }

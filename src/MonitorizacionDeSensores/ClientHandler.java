@@ -39,7 +39,7 @@ public class ClientHandler extends Thread {
                 // 4. Cerrar streams y socket
             }
         }catch(Exception e){
-
+            System.out.println(e.getMessage());
         }
 
     }

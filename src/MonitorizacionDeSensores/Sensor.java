@@ -74,7 +74,7 @@ public class Sensor {
                 System.out.println(mensaje);
             }
         }catch(Exception e){
-
+            System.out.println(e.getMessage());
         }finally {
             // 4. Cerrar socket en finally
             if (socket != null && !socket.isClosed()) {

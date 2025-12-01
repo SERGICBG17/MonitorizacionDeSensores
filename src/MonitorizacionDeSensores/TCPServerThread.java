@@ -23,7 +23,7 @@ public class TCPServerThread extends Thread {
                     cliente.join();
             }
         }catch(Exception e){
-
+            System.out.println(e.getMessage());
         }
 
     }

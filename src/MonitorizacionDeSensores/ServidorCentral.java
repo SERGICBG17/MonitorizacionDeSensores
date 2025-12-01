@@ -19,12 +19,12 @@ public class ServidorCentral {
         TCPServerThread tcpServerThread = new TCPServerThread();
         tcpServerThread.start();
 
-        try {
-            udpReceiverThread.join();
-            tcpServerThread.join();
-        } catch (InterruptedException e) {
-            System.out.println(e);
-        }
+//        try {
+//            udpReceiverThread.join();
+//            tcpServerThread.join();
+//        } catch (InterruptedException e) {
+//            System.out.println(e);
+//        }
 
     }
 
