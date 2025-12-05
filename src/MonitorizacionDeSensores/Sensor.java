@@ -50,7 +50,7 @@ public class Sensor {
         DatagramSocket socket = null;
         try{
             // 1. Crear DatagramSocket
-            socket = new DatagramSocket(puerto);
+            socket = new DatagramSocket();
             // 2. Obtener InetAddress del servidor
             InetAddress group = InetAddress.getByName(servidor);
             // 3. Bucle infinito:
@@ -66,7 +66,7 @@ public class Sensor {
                         buffer,
                         buffer.length,
                         group,
-                        socket.getLocalPort()
+                        puerto
                 );
                 // e. Enviar con socket.send()
                 socket.send(packet);

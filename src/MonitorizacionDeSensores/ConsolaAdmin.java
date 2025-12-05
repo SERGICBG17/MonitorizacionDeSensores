@@ -89,7 +89,7 @@ public class ConsolaAdmin {
         String linea;
         StringBuffer sb = new StringBuffer();
         try {
-            while ((linea = in.readLine()) != null || (linea = in.readLine()).equalsIgnoreCase("---FIN---")) {
+            while ((linea = in.readLine()) != null && (linea.equalsIgnoreCase("---FIN---"))) {
                 // g. Mostrar respuesta
                 sb.append(linea);
                 sb.append('\n');
