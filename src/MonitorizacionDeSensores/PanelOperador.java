@@ -92,8 +92,14 @@ public class PanelOperador {
     // TODO:
         Scanner sc = new Scanner(System.in);
     // 1. Validar o solicitar nombre del operador
-        System.out.println("Ingresa el nombre del operador: ");
-        String nombreOperador = sc.nextLine();
+        String nombreOperador = "";
+        if(args.length == 0){
+            System.out.println("Ingresa el nombre del operador: ");
+            nombreOperador = sc.nextLine();
+        }else{
+            nombreOperador = args[0];
+        }
+
     // 2. Crear instancia de PanelOperador
         PanelOperador panelOperador = new PanelOperador(nombreOperador);
     // 3. Llamar a iniciar()

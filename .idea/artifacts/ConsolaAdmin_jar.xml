@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="ConsolaAdmin:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/ConsolaAdmin_jar</output-path>
+    <root id="archive" name="ConsolaAdmin.jar">
+      <element id="module-output" name="PracticaMonitorizacionDeSensores" />
+    </root>
+  </artifact>
+</component>

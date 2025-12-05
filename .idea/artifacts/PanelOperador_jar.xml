@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="PanelOperador:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/PanelOperador_jar</output-path>
+    <root id="archive" name="PanelOperador.jar">
+      <element id="module-output" name="PracticaMonitorizacionDeSensores" />
+    </root>
+  </artifact>
+</component>

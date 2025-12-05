@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="ServidorCentral:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/ServidorCentral_jar</output-path>
+    <root id="archive" name="ServidorCentral.jar">
+      <element id="module-output" name="PracticaMonitorizacionDeSensores" />
+    </root>
+  </artifact>
+</component>
