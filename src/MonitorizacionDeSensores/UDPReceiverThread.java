@@ -28,6 +28,7 @@ public class UDPReceiverThread extends Thread {
             while(true){
                 // a. Recibir DatagramPacket
                 DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
+                datagramSocket.receive(packet);
                 // b. Convertir a String y parsear (split "|")
                 String message = new String(
                         packet.getData(),
