@@ -32,6 +32,7 @@ public class ConsolaAdmin {
             out = new PrintWriter(socket.getOutputStream(), true);
             // 4. Leer mensaje de bienvenida del servidor
             System.out.println(in.readLine());
+
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -54,7 +55,7 @@ public class ConsolaAdmin {
         // 2. Bucle infinito:
         while (true) {
             // a. Mostrar prompt
-            mostrarMenu();
+            System.out.print(servidor+"> ");
             // b. Leer comando del usuario
             String opcion = sc.nextLine();
             // c. Si es "SALIR", enviar al servidor y break
@@ -74,8 +75,10 @@ public class ConsolaAdmin {
                     out.println(mensaje);
                 } catch (IOException e) {
                     System.out.println(e.getMessage());
+                }finally {
+                    // 3. Cerrar recursos
+                    cerrar();
                 }
-                // 3. Cerrar recursos
 
             }
 
@@ -89,10 +92,11 @@ public class ConsolaAdmin {
         String linea;
         StringBuffer sb = new StringBuffer();
         try {
-            while ((linea = in.readLine()) != null && (linea.equalsIgnoreCase("---FIN---"))) {
-                // g. Mostrar respuesta
-                sb.append(linea);
-                sb.append('\n');
+            while ((linea = in.readLine()) != null) {
+                if (linea.equalsIgnoreCase("---FIN---")){
+                    break;
+                }
+                sb.append(linea).append('\n');
             }
 
         } catch (Exception e) {

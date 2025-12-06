@@ -29,10 +29,10 @@ public class ClientHandler extends Thread {
                 // d. Si es "SALIR": cerrar conexión
                 if(linea.equalsIgnoreCase("ESTADO")){
                     String resumen = generarResumen();
-                    out.println(resumen);
+                    System.out.println(resumen);
                 }else if(linea.contains("|")){
                     String dato = ultimosDatos.get(linea);
-                    out.println(dato);
+                    System.out.println(dato);
                 } else if(linea.equalsIgnoreCase("SALIR")){
                     socket.close();
                 }
@@ -50,8 +50,8 @@ public class ClientHandler extends Thread {
         sb.append("=== ESTADO DEL SISTEMA ===\n");
         sb.append("Total sensores: " + ultimosDatos.size() + "\n\n");
         // Recorrer ultimosDatos y agregar cada sensor
-        for(int i = 0; i < ultimosDatos.size(); i++){
-            sb.append(ultimosDatos.get(i) + "\n");
+        for (String clave : ultimosDatos.keySet()) {
+            sb.append(clave + "\n");
         }
         return sb.toString();
     }
