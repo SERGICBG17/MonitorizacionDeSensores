@@ -31,7 +31,12 @@ public class ConsolaAdmin {
             // 3. Crear PrintWriter del OutputStream con autoFlush
             out = new PrintWriter(socket.getOutputStream(), true);
             // 4. Leer mensaje de bienvenida del servidor
-            System.out.println(in.readLine());
+            String bienvenida = in.readLine();
+            if(bienvenida != null) {
+                System.out.println(bienvenida);
+            }else{
+                System.out.println("No se obtuvo mensaje de bienvenida");
+            }
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -72,12 +77,9 @@ public class ConsolaAdmin {
                 // f. Leer respuesta del servidor (puede ser multilínea)
                 try {
                     String mensaje = leerRespuesta();
-                    out.println(mensaje);
+                    System.out.println(mensaje);
                 } catch (IOException e) {
                     System.out.println(e.getMessage());
-                }finally {
-                    // 3. Cerrar recursos
-                    cerrar();
                 }
 
             }

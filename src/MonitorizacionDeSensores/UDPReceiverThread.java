@@ -42,6 +42,8 @@ public class UDPReceiverThread extends Thread {
                 double valor = Double.parseDouble(partes[2]);
                 String timestamp = partes[3];
                 // c. Guardar en ultimosDatos
+                String clave = tipo+"|"+id;
+                ultimosDatos.put(clave,"Valor: "+valor+" timestamp: "+timestamp);
                 // d. Verificar si hay alerta
                 if(esAlerta(tipo,valor)){
                     // e. Si hay alerta, enviar por multicast

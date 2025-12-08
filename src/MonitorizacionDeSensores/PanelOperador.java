@@ -18,6 +18,7 @@ public class PanelOperador {
 
     public PanelOperador(String nombreOperador) {
     // TODO: Inicializar nombre del operador
+        this.nombreOperador = nombreOperador;
     }
 
     public void iniciar() {
@@ -32,6 +33,7 @@ public class PanelOperador {
             multicastSocket.joinGroup(group);
             // 4. Mostrar mensaje de conexión
             System.out.println("=== PANEL DE OPERADOR ===");
+            System.out.println("Bienvenido a " + nombreOperador);
             System.out.println("Conectado al grupo: " + MULTICAST_ADDRESS + ":" + MULTICAST_PORT);
             System.out.println("Esperando mensajes...\n");
             // 5. Bucle infinito:

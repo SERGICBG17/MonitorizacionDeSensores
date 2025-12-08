@@ -16,8 +16,8 @@ public class ClientHandler extends Thread {
     public void run() {
     // TODO:
         // 1. Crear BufferedReader y PrintWriter
-        try(PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
-            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        try(PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
             // 2. Enviar mensaje de bienvenida
             out.println("Bienvenido a Monitorizacion de Sensores");
             // 3. Bucle de comandos:
@@ -29,17 +29,27 @@ public class ClientHandler extends Thread {
                 // d. Si es "SALIR": cerrar conexión
                 if(linea.equalsIgnoreCase("ESTADO")){
                     String resumen = generarResumen();
-                    System.out.println(resumen);
+                    out.println(resumen);
+                    out.println("---FIN---");
                 }else if(linea.contains("|")){
-                    String dato = ultimosDatos.get(linea);
-                    System.out.println(dato);
+                    String dato = ultimosDatos.getOrDefault(linea,"SIN DATOS");
+                    out.println(dato);
+                    out.println("---FIN---");
                 } else if(linea.equalsIgnoreCase("SALIR")){
-                    socket.close();
+                    break;
                 }
-                // 4. Cerrar streams y socket
             }
         }catch(Exception e){
             System.out.println(e.getMessage());
+        }finally {
+            // 4. Cerrar streams y socket
+            if(socket != null){
+                try {
+                    socket.close();
+                } catch (IOException e) {
+                    System.out.println(e.getMessage());
+                }
+            }
         }
 
     }
@@ -48,10 +58,16 @@ public class ClientHandler extends Thread {
     // TODO: Crear resumen de todos los sensores
         StringBuilder sb = new StringBuilder();
         sb.append("=== ESTADO DEL SISTEMA ===\n");
-        sb.append("Total sensores: " + ultimosDatos.size() + "\n\n");
         // Recorrer ultimosDatos y agregar cada sensor
-        for (String clave : ultimosDatos.keySet()) {
-            sb.append(clave + "\n");
+        for (var entrada : ultimosDatos.entrySet()) {
+            sb.append(entrada.getKey())
+                    .append(" -> ");
+                    if(entrada.getValue() != null){
+                        sb.append(entrada.getValue());
+                    }else{
+                        sb.append("SIN DATOS");
+                    }
+                    sb.append("\n");
         }
         return sb.toString();
     }
