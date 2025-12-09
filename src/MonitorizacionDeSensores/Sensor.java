@@ -69,6 +69,7 @@ public class Sensor {
                         puerto
                 );
                 // e. Enviar con socket.send()
+                Thread.sleep(1000);//se me había olvidado que espere 1 segundo
                 socket.send(packet);
                 // f. Mostrar mensaje enviado
                 System.out.println(mensaje);
